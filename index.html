@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Rajkumar Sethi — Full Stack Developer</title>
+<meta name="description" content="Portfolio of Rajkumar Sethi, Full Stack Developer based in Balasore, Odisha. Java, Spring Boot, MySQL, JavaScript." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* ---------- Reset & Theme ---------- */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+:root{
+  --bg:#05070d;
+  --bg-2:#0a0f1e;
+  --surface:rgba(255,255,255,0.04);
+  --border:rgba(0,229,255,0.18);
+  --text:#e6f1ff;
+  --muted:#8aa0bf;
+  --cyan:#00e5ff;
+  --blue:#3b82f6;
+  --grad:linear-gradient(135deg,#00e5ff 0%,#3b82f6 60%,#7c3aed 100%);
+  --glow:0 0 25px rgba(0,229,255,.35);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  line-height:1.6;
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(0,229,255,.12), transparent 40%),
+    radial-gradient(circle at 90% 30%, rgba(124,58,237,.12), transparent 45%),
+    radial-gradient(circle at 50% 90%, rgba(59,130,246,.10), transparent 50%);
+  background-attachment:fixed;
+}
+a{color:inherit;text-decoration:none}
+img,video{max-width:100%;display:block}
+section{padding:110px 8% 80px}
+h2.section-title{
+  font-size:clamp(2rem,4vw,3rem);
+  font-weight:800;
+  text-align:center;
+  margin-bottom:14px;
+  background:var(--grad);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.section-sub{text-align:center;color:var(--muted);margin-bottom:55px}
+
+/* ---------- Custom Scrollbar ---------- */
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:#070b14}
+::-webkit-scrollbar-thumb{background:var(--grad);border-radius:10px}
+
+/* ---------- Navbar ---------- */
+nav{
+  position:fixed;top:0;left:0;width:100%;z-index:1000;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 8%;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(5,7,13,.55);
+  border-bottom:1px solid transparent;
+  transition:.4s;
+}
+nav.scrolled{border-bottom:1px solid var(--border);box-shadow:0 4px 30px rgba(0,229,255,.08)}
+.logo{font-weight:800;font-size:1.4rem;font-family:'JetBrains Mono',monospace}
+.logo span{color:var(--cyan)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{position:relative;font-weight:500;color:var(--muted);transition:.3s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--grad);transition:.3s}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.menu-toggle{display:none;font-size:1.5rem;cursor:pointer;color:var(--cyan)}
+
+/* ---------- Shared video background for sections ---------- */
+.bg-video{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.bg-video video{width:100%;height:100%;object-fit:cover;filter:blur(2px) brightness(.32) saturate(1.2)}
+.bg-video::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(0,229,255,.20), transparent 50%),
+    radial-gradient(circle at 85% 80%, rgba(124,58,237,.22), transparent 55%),
+    linear-gradient(180deg, rgba(5,7,13,.55), rgba(5,7,13,.85));
+}
+section.has-bg{position:relative;overflow:hidden;isolation:isolate}
+
+/* ---------- Hero ---------- */
+#home{
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:60px;flex-wrap:wrap;position:relative;
+  padding-top:140px;overflow:hidden;isolation:isolate;
+}
+
+.hero-text{flex:1 1 460px;animation:slideLeft 1s ease}
+.hero-text .greet{color:var(--cyan);font-family:'JetBrains Mono',monospace;letter-spacing:2px}
+.hero-text h1{font-size:clamp(2.4rem,5vw,4rem);font-weight:800;margin:10px 0;line-height:1.1}
+.hero-text h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.typing{font-size:1.4rem;font-weight:600;color:var(--text);min-height:36px}
+.typing::after{content:"|";color:var(--cyan);animation:blink 1s infinite}
+.hero-text p.lead{color:var(--muted);margin:18px 0 28px;max-width:520px}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+.btn{
+  position:relative;overflow:hidden;
+  padding:13px 28px;border-radius:50px;font-weight:600;
+  cursor:pointer;border:none;display:inline-flex;align-items:center;gap:10px;
+  transition:.35s;
+}
+.btn-primary{background:var(--grad);color:#02101a;box-shadow:var(--glow)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 0 35px rgba(0,229,255,.6)}
+.btn-outline{background:transparent;color:var(--cyan);border:1.5px solid var(--cyan)}
+.btn-outline:hover{background:var(--cyan);color:#02101a;box-shadow:var(--glow)}
+
+.hero-img{flex:1 1 360px;display:flex;justify-content:center;animation:slideRight 1s ease}
+.profile-wrap{
+  position:relative;width:340px;height:340px;border-radius:50%;
+  padding:6px;background:var(--grad);
+  animation:float 5s ease-in-out infinite;
+  box-shadow:0 0 60px rgba(0,229,255,.35);
+}
+.profile-wrap::before{
+  content:"";position:absolute;inset:-18px;border-radius:50%;
+  border:2px dashed rgba(0,229,255,.4);animation:spin 18s linear infinite;
+}
+.profile-wrap img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--bg)}
+
+/* floating tech chips */
+.chip{position:absolute;background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(10px);
+  padding:8px 14px;border-radius:30px;font-size:.85rem;font-family:'JetBrains Mono',monospace;color:var(--cyan);
+  animation:float 4s ease-in-out infinite;}
+.chip.c1{top:5%;left:-10%} 
+.chip.c2{bottom:10%;right:-12%;animation-delay:1.5s}
+.chip.c3{top:50%;right:-18%;animation-delay:3s}
+
+/* ---------- About ---------- */
+.about-wrap{display:flex;gap:60px;flex-wrap:wrap;align-items:center}
+.about-media{flex:1 1 360px;position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--glow)}
+.about-media video{width:100%;height:100%;object-fit:cover}
+.about-text{flex:1 1 420px}
+.about-text h3{font-size:1.6rem;margin-bottom:14px}
+.about-text h3 span{color:var(--cyan)}
+.about-text p{color:var(--muted);margin-bottom:18px}
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+.info-grid div{background:var(--surface);border:1px solid var(--border);padding:14px;border-radius:12px}
+.info-grid b{color:var(--cyan);font-size:.8rem;display:block;margin-bottom:4px;letter-spacing:1px}
+
+/* ---------- Skills ---------- */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.skill{
+  background:var(--surface);border:1px solid var(--border);
+  padding:22px;border-radius:18px;backdrop-filter:blur(10px);
+  transition:.4s;
+}
+.skill:hover{transform:translateY(-6px);border-color:var(--cyan);box-shadow:var(--glow)}
+.skill .head{display:flex;justify-content:space-between;margin-bottom:10px;font-weight:600}
+.skill .head i{color:var(--cyan);margin-right:8px}
+.bar{height:8px;background:rgba(255,255,255,.06);border-radius:30px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--grad);width:0;border-radius:30px;transition:width 1.4s ease}
+
+/* ---------- Projects ---------- */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px}
+.project{
+  position:relative;border-radius:20px;overflow:hidden;
+  border:1px solid var(--border);background:var(--surface);
+  transition:.4s;
+}
+.project:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(0,229,255,.18);border-color:var(--cyan)}
+.project .thumb{height:200px;overflow:hidden;position:relative}
+.project .thumb img,.project .thumb video{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.project:hover .thumb img,.project:hover .thumb video{transform:scale(1.1)}
+.project .overlay{
+  position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,229,255,.85));
+  opacity:0;display:flex;align-items:flex-end;justify-content:center;padding:18px;
+  transition:.4s;color:#02101a;font-weight:700;
+}
+.project:hover .overlay{opacity:1}
+.project .body{padding:18px}
+.project h4{margin-bottom:8px}
+.project p{color:var(--muted);font-size:.92rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tags span{font-size:.72rem;padding:4px 10px;border:1px solid var(--border);border-radius:20px;color:var(--cyan);font-family:'JetBrains Mono',monospace}
+
+/* ---------- Services ---------- */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.service{
+  background:var(--surface);border:1px solid var(--border);
+  padding:30px;border-radius:20px;text-align:center;
+  transition:.4s;position:relative;overflow:hidden;
+}
+.service::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:0;transition:.4s;z-index:0}
+.service:hover::before{opacity:.12}
+.service:hover{transform:translateY(-8px);border-color:var(--cyan);box-shadow:var(--glow)}
+.service > *{position:relative;z-index:1}
+.service i{font-size:2.4rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:14px}
+.service h4{margin-bottom:10px}
+.service p{color:var(--muted);font-size:.92rem}
+
+/* ---------- Contact ---------- */
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.contact-info{display:flex;flex-direction:column;gap:18px}
+.contact-info .item{
+  display:flex;align-items:center;gap:16px;
+  background:var(--surface);border:1px solid var(--border);
+  padding:18px;border-radius:14px;transition:.3s;
+}
+.contact-info .item:hover{border-color:var(--cyan);transform:translateX(6px)}
+.contact-info .item i{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--grad);color:#02101a;font-size:1.1rem}
+.contact-info small{color:var(--muted);display:block}
+.contact-media{margin-top:18px;border-radius:18px;overflow:hidden;border:1px solid var(--border)}
+.contact-media video{width:100%;height:220px;object-fit:cover}
+
+form{background:var(--surface);border:1px solid var(--border);padding:30px;border-radius:18px;backdrop-filter:blur(10px)}
+.field{position:relative;margin-bottom:18px}
+.field i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--cyan)}
+.field input,.field textarea{
+  width:100%;padding:14px 14px 14px 46px;background:rgba(255,255,255,.04);
+  border:1px solid var(--border);border-radius:12px;color:var(--text);font-size:.95rem;
+  transition:.3s;font-family:inherit;
+}
+.field textarea{resize:vertical;min-height:130px;padding-top:16px}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--cyan);box-shadow:var(--glow)}
+
+/* ---------- Socials ---------- */
+.socials{display:flex;gap:14px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.socials a{
+  width:46px;height:46px;display:grid;place-items:center;border-radius:50%;
+  background:var(--surface);border:1px solid var(--border);color:var(--cyan);font-size:1.1rem;
+  transition:.35s;
+}
+.socials a:hover{background:var(--grad);color:#02101a;transform:translateY(-4px) rotate(8deg);box-shadow:var(--glow)}
+
+/* ---------- Footer ---------- */
+footer{
+  text-align:center;padding:28px 8%;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.9rem;
+  background:rgba(5,7,13,.7);backdrop-filter:blur(8px);
+}
+footer span{color:var(--cyan)}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(40px);transition:all .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.show{opacity:1;transform:none}
+
+/* ---------- Animations ---------- */
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes slideLeft{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+@keyframes slideRight{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+
+/* ---------- Responsive ---------- */
+@media(max-width:900px){
+  .contact-wrap{grid-template-columns:1fr}
+  .menu-toggle{display:block}
+  .nav-links{
+    position:absolute;top:70px;right:4%;flex-direction:column;
+    background:rgba(10,15,30,.95);backdrop-filter:blur(14px);
+    padding:24px 28px;border-radius:14px;border:1px solid var(--border);
+    gap:18px;transform:translateY(-20px);opacity:0;pointer-events:none;transition:.3s;
+  }
+  .nav-links.open{transform:none;opacity:1;pointer-events:auto}
+}
+@media(max-width:600px){
+  section{padding:90px 6% 60px}
+  .profile-wrap{width:260px;height:260px}
+  .chip.c1,.chip.c2,.chip.c3{display:none}
+}
+/* ---------- Quick Menu Section ---------- */
+#menu{position:relative;overflow:hidden;isolation:isolate}
+.menu-bg{position:absolute;inset:0;z-index:-2}
+.menu-bg video{width:100%;height:100%;object-fit:cover;filter:blur(2px) brightness(.35) saturate(1.2)}
+.menu-bg::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(0,229,255,.25), transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(124,58,237,.25), transparent 55%),
+    linear-gradient(180deg, rgba(5,7,13,.55), rgba(5,7,13,.85));
+}
+.menu-orbs{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.menu-orbs span{
+  position:absolute;border-radius:50%;
+  background:var(--grad);filter:blur(60px);opacity:.35;
+  animation:drift 14s ease-in-out infinite;
+}
+.menu-orbs span:nth-child(1){width:280px;height:280px;top:-60px;left:-60px}
+.menu-orbs span:nth-child(2){width:220px;height:220px;bottom:-50px;right:10%;animation-delay:-5s}
+.menu-orbs span:nth-child(3){width:180px;height:180px;top:40%;right:-40px;animation-delay:-9s}
+@keyframes drift{
+  0%,100%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(40px,-30px) scale(1.15)}
+}
+.menu-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:22px;position:relative;z-index:1;
+}
+.menu-card{
+  position:relative;border-radius:20px;overflow:hidden;
+  border:1px solid var(--border);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(10,15,30,.45);
+  padding:28px 22px;text-align:center;
+  transition:.45s cubic-bezier(.2,.7,.2,1);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  color:var(--text);
+}
+.menu-card::before{
+  content:"";position:absolute;inset:0;opacity:0;transition:.4s;z-index:-1;
+  background:var(--grad);
+}
+.menu-card:hover{transform:translateY(-10px) scale(1.02);border-color:var(--cyan);box-shadow:var(--glow)}
+.menu-card:hover::before{opacity:.15}
+.menu-card .ico{
+  width:60px;height:60px;border-radius:18px;display:grid;place-items:center;
+  background:var(--grad);color:#02101a;font-size:1.5rem;
+  box-shadow:0 10px 25px rgba(0,229,255,.35);
+  transition:.4s;
+}
+.menu-card:hover .ico{transform:rotate(-8deg) scale(1.1)}
+.menu-card h4{font-size:1.05rem}
+.menu-card p{color:var(--muted);font-size:.85rem}
+.menu-card .go{
+  margin-top:6px;font-size:.8rem;font-family:'JetBrains Mono',monospace;color:var(--cyan);
+  display:inline-flex;align-items:center;gap:6px;transition:.3s;
+}
+.menu-card:hover .go{gap:12px}
+/* ---------- Photo Gallery Strip ---------- */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.gallery .pic{
+  position:relative;border-radius:18px;overflow:hidden;height:240px;
+  border:1px solid var(--border);cursor:pointer;
+}
+.gallery .pic img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease,filter .6s ease;filter:grayscale(.3) brightness(.85)}
+.gallery .pic::after{
+  content:attr(data-label);position:absolute;left:14px;bottom:12px;
+  font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--cyan);
+  background:rgba(5,7,13,.65);padding:6px 10px;border-radius:8px;
+  backdrop-filter:blur(8px);border:1px solid var(--border);
+  opacity:0;transform:translateY(8px);transition:.4s;
+}
+.gallery .pic:hover img{transform:scale(1.15);filter:none}
+.gallery .pic:hover::after{opacity:1;transform:none}
+</style>
+
+
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="logo">&lt;Raj<span>kumar/&gt;</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#contact">Contact</a></li>
+
+
+  </ul>
+  <i class="fa-solid fa-bars menu-toggle" id="menuToggle"></i>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="has-bg">
+  <div class="bg-video"><video autoplay muted loop playsinline><source src="https://cdn.pixabay.com/video/2023/10/08/183003-872885656_large.mp4" type="video/mp4"></video></div>
+
+  <div class="hero-text">
+    <p class="greet">// HELLO WORLD, I'M</p>
+    <h1>Rajkumar <span>Sethi</span></h1>
+    <div class="typing" id="typing"></div>
+    <p class="lead">A passionate MCA graduate from Balasore, Odisha — crafting clean, scalable web applications with Java, Spring Boot and modern JavaScript.</p>
+    <div class="hero-btns">
+      <a href="Rajkumar_Sethi_Resume (1).pdf" class="btn btn-primary" download><i class="fa-solid fa-download"></i> Download Resume</a>
+      <a href="#contact" class="btn btn-outline"><i class="fa-solid fa-paper-plane"></i> Hire Me</a>
+    </div>
+    <div class="socials" style="justify-content:flex-start;margin-top:28px">
+      <a href="https://github.com/Rajkumar6370" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/rajkumarsethi" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="https://x.com/Rajkuma92635903" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="https://www.instagram.com/mr._rajkumar_001/" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      
+    </div>
+  </div>
+  <div class="hero-img">
+    <div class="profile-wrap">
+      <span class="chip c1"><i class="fa-brands fa-java"></i> Java</span>
+      <span class="chip c2"><i class="fa-solid fa-leaf"></i> Spring</span>
+      <span class="chip c3"><i class="fa-brands fa-js"></i> JS</span>
+      <img src="profile image2.png" alt="Rajkumar Sethi">
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2 class="section-title reveal">About Me</h2>
+  <p class="section-sub reveal">Get to know the developer behind the code</p>
+  <div class="about-wrap">
+    <div class="about-media reveal">
+      <video autoplay muted loop playsinline>
+        <source src="https://cdn.pixabay.com/video/2020/08/30/48569-454825064_large.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="about-text reveal">
+      <h3>I'm a <span>Full Stack Developer</span> from Odisha</h3>
+      <p>Recently completed my MCA, I love turning ideas into reliable, well-architected software. I focus on backend systems with Java &amp; Spring Boot while building polished, responsive UIs with modern frontend tools.</p>
+      <p>Curious, consistent and always shipping — I enjoy clean code, problem-solving, and learning new technologies every day.</p>
+      <div class="info-grid">
+        <div><b>NAME</b>Rajkumar Sethi</div>
+        <div><b>ROLE</b>Full Stack Developer</div>
+        <div><b>LOCATION</b>Balasore, Odisha</div>
+        <div><b>EDUCATION</b>MCA Graduate</div>
+      </div>
+      <a href="Rajkumar_Sethi_Resume (1).pdf" class="btn btn-primary" style="margin-top:24px" download><i class="fa-solid fa-file-arrow-down"></i> My Resume</a>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="has-bg">
+  <div class="bg-video"><video autoplay muted loop playsinline><source src="https://cdn.pixabay.com/video/2019/11/16/28958-373627763_large.mp4" type="video/mp4"></video></div>
+
+  <h2 class="section-title reveal">My Skills</h2>
+  <p class="section-sub reveal">Technologies I work with</p>
+  <div class="skills-grid">
+    <div class="skill reveal"><div class="head"><span><i class="fa-brands fa-java"></i>Java</span><span>90%</span></div><div class="bar"><span data-w="90%"></span></div></div>
+    <div class="skill reveal"><div class="head"><span><i class="fa-solid fa-leaf"></i>Spring Boot</span><span>85%</span></div><div class="bar"><span data-w="85%"></span></div></div>
+    <div class="skill reveal"><div class="head"><span><i class="fa-brands fa-html5"></i>HTML5</span><span>95%</span></div><div class="bar"><span data-w="95%"></span></div></div>
+    <div class="skill reveal"><div class="head"><span><i class="fa-brands fa-css3-alt"></i>CSS3</span><span>90%</span></div><div class="bar"><span data-w="90%"></span></div></div>
+    <div class="skill reveal"><div class="head"><span><i class="fa-brands fa-js"></i>JavaScript</span><span>85%</span></div><div class="bar"><span data-w="85%"></span></div></div>
+    <div class="skill reveal"><div class="head"><span><i class="fa-solid fa-database"></i>MySQL</span><span>88%</span></div><div class="bar"><span data-w="88%"></span></div></div>
+    <div class="skill reveal"><div class="head"><span><i class="fa-brands fa-bootstrap"></i>Bootstrap</span><span>92%</span></div><div class="bar"><span data-w="92%"></span></div></div>
+    <div class="skill reveal"><div class="head"><span><i class="fa-brands fa-git-alt"></i>Git &amp; GitHub</span><span>80%</span></div><div class="bar"><span data-w="80%"></span></div></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2 class="section-title reveal">Featured Projects</h2>
+  <p class="section-sub reveal">A selection of things I've built</p>
+  <div class="projects-grid">
+    <div class="project reveal">
+      <div class="thumb">
+        <img src="https://kgrnaudit.com/wp-content/uploads/2019/11/Introduction-of-Payroll-Management-System-Project.jpg" alt="Payroll Management">
+       <div class="overlay">
+            <a href="https://yourprojectlink.com" target="_blank">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>&nbsp; View Project
+            </a>
+        </div>
+      </div>
+      <div class="body">
+        <h4>Payroll Management</h4>
+        <p>Full-stack shopping app with cart, auth and admin dashboard.</p>
+        <div class="tags"><span>Spring Boot</span><span>MySQL</span><span>Bootstrap</span></div>
+      </div>
+    </div>
+    <div class="project reveal">
+      <div class="thumb">
+        <img src="https://opensourcecollection.com/storage/blog/files/LEARNING%20MANAGEMENT%20SYSTEM%20PROJECT-88865dee620646ed.png" alt="learning Management system">
+        <div class="overlay">
+            <a href="http://localhost:8081/index" target="_blank">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>&nbsp; View Project
+            </a>
+        </div>
+      </div>
+      <div class="body">
+        <h4>learning Management system</h4>
+        <p>Interactive charts and KPI tracking for business insights.</p>
+        <div class="tags"><span>JavaScript</span><span>Chart.js</span><span>CSS3</span></div>
+      </div>
+    </div>
+    <div class="project reveal">
+      <div class="thumb">
+        <img src="https://c8.alamy.com/comp/2WXCTDB/bakery-section-inside-a-supermarket-or-grocery-store-in-australia-2WXCTDB.jpg" alt="Maxican Backery">
+        <div class="overlay">
+            <a href="https://yourprojectlink.com" target="_blank">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>&nbsp; View Project
+            </a>
+        </div>
+      </div>
+      <div class="body">
+        <h4>Maxican Backery</h4>
+        <p>Productivity tool with REST API, JWT auth and drag-drop UI.</p>
+        <div class="tags"><span>Java</span><span>Spring Boot</span><span>JS</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="has-bg">
+  <div class="bg-video"><video autoplay muted loop playsinline><source src="https://cdn.pixabay.com/video/2020/03/13/33194-398520190_large.mp4" type="video/mp4"></video></div>
+
+  <h2 class="section-title reveal">Services I Offer</h2>
+  <p class="section-sub reveal">What I can do for you</p>
+  <div class="services-grid">
+    <div class="service reveal"><i class="fa-solid fa-code"></i><h4>Web Development</h4><p>Responsive, fast and accessible websites built with modern stacks.</p></div>
+    <div class="service reveal"><i class="fa-solid fa-server"></i><h4>Backend APIs</h4><p>Secure REST APIs using Java, Spring Boot and MySQL.</p></div>
+    <div class="service reveal"><i class="fa-solid fa-mobile-screen"></i><h4>Responsive Design</h4><p>Pixel-perfect UI that works beautifully on every screen.</p></div>
+    <div class="service reveal"><i class="fa-solid fa-database"></i><h4>Database Design</h4><p>Optimized schemas, queries and indexing for performance.</p></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="has-bg">
+  <div class="bg-video"><video autoplay muted loop playsinline><source src="https://cdn.pixabay.com/video/2020/08/30/48569-454825064_large.mp4" type="video/mp4"></video></div>
+  <h2 class="section-title reveal">Workspace &amp; Vibes</h2>
+  <p class="section-sub reveal">A peek into where the magic happens</p>
+  <div class="gallery">
+    <div class="pic reveal" data-label="// setup"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Workspace"></div>
+    <div class="pic reveal" data-label="// code"><img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800&q=80" alt="Code"></div>
+    <div class="pic reveal" data-label="// focus"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" alt="Developer"></div>
+    <div class="pic reveal" data-label="// build"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80" alt="Programming"></div>
+    <div class="pic reveal" data-label="// design"><img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=800&q=80" alt="Design"></div>
+    
+  </div>
+</section>
+
+<!-- QUICK MENU -->
+
+<section id="menu">
+  <div class="menu-bg">
+    <video autoplay muted loop playsinline>
+      <source src="https://cdn.pixabay.com/video/2020/03/13/33194-398520190_large.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="menu-orbs"><span></span><span></span><span></span></div>
+  <h2 class="section-title reveal">Explore The Menu</h2>
+  <p class="section-sub reveal">Jump straight to what interests you</p>
+  <div class="menu-grid">
+    <a href="#about" class="menu-card reveal">
+      <div class="ico"><i class="fa-solid fa-user-astronaut"></i></div>
+      <h4>About Me</h4><p>Background &amp; journey</p>
+      <span class="go">Explore <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+    <a href="#skills" class="menu-card reveal">
+      <div class="ico"><i class="fa-solid fa-bolt"></i></div>
+      <h4>Skills</h4><p>Tech I work with</p>
+      <span class="go">Explore <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+    <a href="#projects" class="menu-card reveal">
+      <div class="ico"><i class="fa-solid fa-rocket"></i></div>
+      <h4>Projects</h4><p>Featured builds</p>
+      <span class="go">Explore <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+    <a href="#services" class="menu-card reveal">
+      <div class="ico"><i class="fa-solid fa-gears"></i></div>
+      <h4>Services</h4><p>What I offer</p>
+      <span class="go">Explore <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+    <a href="#" class="menu-card reveal">
+      <div class="ico"><i class="fa-solid fa-file-arrow-down"></i></div>
+      <h4>Resume</h4><p>Download my CV</p>
+      <span class="go">Download <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+    <a href="#contact" class="menu-card reveal">
+      <div class="ico"><i class="fa-solid fa-envelope-open-text"></i></div>
+      <h4>Contact</h4><p>Let's connect</p>
+      <span class="go">Reach out <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+  <h2 class="section-title reveal">Get In Touch</h2>
+  <p class="section-sub reveal">Let's build something great together</p>
+  <div class="contact-wrap">
+    <div class="reveal">
+      <div class="contact-info">
+        <div class="item"><i class="fa-solid fa-envelope"></i><div><small>EMAIL</small><b>rajkumarsethi811@gmail.com</b></div></div>
+        <div class="item"><i class="fa-solid fa-phone"></i><div><small>PHONE</small><b>+91 6370975737</b></div></div>
+        <div class="item"><i class="fa-solid fa-location-dot"></i><div><small>LOCATION</small><b>Balasore, Odisha, India</b></div></div>
+      </div>
+      <div class="contact-media">
+        <video autoplay muted loop playsinline>
+          <source src="https://cdn.pixabay.com/video/2019/03/21/22298-326024780_large.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="socials">
+        <a href="https://github.com/Rajkumar6370"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/rajkumarsethi"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://x.com/Rajkuma92635903"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="https://www.instagram.com/mr._rajkumar_001/"><i class="fa-brands fa-instagram"></i></a>
+        
+      </div>
+    </div>
+    <form class="reveal" onsubmit="event.preventDefault();alert('Thanks! I will get back to you soon.');this.reset();">
+      <div class="field"><i class="fa-solid fa-user"></i><input type="text" placeholder="Your Name" required></div>
+      <div class="field"><i class="fa-solid fa-envelope"></i><input type="email" placeholder="Your Email" required></div>
+      <div class="field"><i class="fa-solid fa-tag"></i><input type="text" placeholder="Subject"></div>
+      <div class="field"><i class="fa-solid fa-message"></i><textarea placeholder="Your Message" required></textarea></div>
+      <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  © <span id="yr"></span> <span>Rajkumar Sethi</span> — Crafted with <i class="fa-solid fa-heart" style="color:#ff4d6d"></i> &amp; lots of ☕
+</footer>
+
+<script>
+/* Typing animation */
+const phrases=["Full Stack Developer","Java & Spring Boot Dev","MCA Graduate","Problem Solver"];
+let pi=0,ci=0,del=false;
+const tEl=document.getElementById('typing');
+(function type(){
+  const cur=phrases[pi];
+  tEl.textContent = del ? cur.substring(0,ci--) : cur.substring(0,ci++);
+  if(!del && ci===cur.length+1){del=true;setTimeout(type,1400);return}
+  if(del && ci===0){del=false;pi=(pi+1)%phrases.length}
+  setTimeout(type, del?45:90);
+})();
+
+/* Navbar scroll + active link */
+const nav=document.getElementById('nav');
+const links=document.querySelectorAll('.nav-links a');
+const sections=document.querySelectorAll('section');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled', window.scrollY>40);
+  let cur='';
+  sections.forEach(s=>{ if(scrollY>=s.offsetTop-120) cur=s.id; });
+  links.forEach(l=>l.classList.toggle('active', l.getAttribute('href')==='#'+cur));
+});
+
+/* Mobile menu */
+const tgl=document.getElementById('menuToggle');
+const navLinks=document.getElementById('navLinks');
+tgl.addEventListener('click',()=>navLinks.classList.toggle('open'));
+links.forEach(l=>l.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+/* Scroll reveal + skill bars */
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('show');
+      e.target.querySelectorAll('.bar span').forEach(b=>b.style.width=b.dataset.w);
+    }
+  });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* Year */
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
